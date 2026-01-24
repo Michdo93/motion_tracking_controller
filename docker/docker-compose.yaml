@@ -2,7 +2,7 @@ services:
   ros_humble_beyondmimic:
     # use arm64 tag to execute in G1 PC2
     image: theconstructai/ros-humble-beyondmimic-controller:arm64
-    container_name: ros_humble_beyondmimic
+    container_name: ros_humble_beyondmimic_controller
     environment:
         - ROS_DOMAIN_ID=0
     privileged: true
