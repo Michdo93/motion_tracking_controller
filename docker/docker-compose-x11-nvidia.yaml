@@ -1,0 +1,30 @@
+services:
+  ros_humble_beyondmimic:
+    image: theconstructai/ros-humble-beyondmimic-controller:x86
+    container_name: ros_humble_beyondmimic_controller
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, graphics, display, utility]
+    environment:
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - BASH_ENV=/ros_entrypoint.sh
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+    privileged: true
+    network_mode: "host"
+    devices:
+      - /dev/dri:/dev/dri
+    working_dir: /
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
