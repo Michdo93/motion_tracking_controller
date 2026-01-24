@@ -1,7 +1,7 @@
 services:
   ros_humble_beyondmimic:
     image: theconstructai/ros-humble-beyondmimic-controller:x86
-    container_name: ros_humble_beyondmimic
+    container_name: ros_humble_beyondmimic_controller
     environment:
       - DISPLAY=$DISPLAY
       - QT_X11_NO_MITSHM=1
