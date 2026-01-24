@@ -2,8 +2,6 @@ services:
   ros_humble_beyondmimic:
     # use arm64 tag to execute in G1 PC2
     image: theconstructai/ros-humble-beyondmimic-controller:arm64
-    # use x86 tag to execute in your PC (mujoco validation)
-    # image: theconstructai/ros-humble-beyondmimic-controller:x86 
     container_name: ros_humble_beyondmimic
     environment:
         - ROS_DOMAIN_ID=0
